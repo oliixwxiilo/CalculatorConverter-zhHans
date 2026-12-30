@@ -23,8 +23,8 @@ jobs:
           # Use the supported Apple Silicon runner and install normal formula dependencies.
           brew install dpkg xz libplist ldid
 
-          git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
-          git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          git clone --depth 1 --recurse-submodules https://github.com/theos/theos.git "$HOME/theos"
+          git -C "$HOME/theos" submodule update --init --recursive
           echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
           echo "$HOME/theos/bin" >> "$GITHUB_PATH"
           echo "$HOME/theos/makefiles" >> "$GITHUB_PATH"
