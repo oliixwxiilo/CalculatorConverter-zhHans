@@ -75,7 +75,7 @@ def main():
         plistlib.dump(data, f, fmt=plistlib.FMT_BINARY, sort_keys=False)
 
     replace("CalculateUnits/CalculateUnitCategory.m", [
-        ("_name = name;", "_name = (@{\"Area\":\"面积\",\"Data\":\"数据\",\"Energy\":\"能量\",\"Length\":\"长度\",\"Power\":\"功率\",\"Pressure\":\"压力\",\"Speed\":\"速度\",\"Temperature\":\"温度\",\"Time\":\"时间\",\"Volume\":\"体积\",\"Weight\":\"重量\",\"Currency\":\"货币\"}[name] ?: name);")
+        ("_name = name;", "_name = (@{ @\"Area\": @\"面积\", @\"Data\": @\"数据\", @\"Energy\": @\"能量\", @\"Length\": @\"长度\", @\"Power\": @\"功率\", @\"Pressure\": @\"压力\", @\"Speed\": @\"速度\", @\"Temperature\": @\"温度\", @\"Time\": @\"时间\", @\"Volume\": @\"体积\", @\"Weight\": @\"重量\", @\"Currency\": @\"货币\" }[name] ?: name);")
     ])
     replace("CalculateUnits/CalculateUnit.m", [
         ("NSLocale *locale = [NSLocale currentLocale];", 'NSLocale *locale = [NSLocale localeWithLocaleIdentifier:@"zh_CN"];')
