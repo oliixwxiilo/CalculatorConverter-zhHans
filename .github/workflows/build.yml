@@ -20,11 +20,10 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          # Install only the packaging tools; avoid the third-party Theos action's
-          # broad dependency upgrade, which was relinking the runner's OpenSSL 1.1.
+          # Install ldid with its required libplist headers and libraries.
+          # Do not skip formula dependencies: ldid will fail to compile without them.
           brew unlink openssl@1.1 || true
-          brew install dpkg xz
-          brew install --ignore-dependencies ldid
+          brew install dpkg xz libplist ldid
           brew unlink openssl@1.1 || true
 
           git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
