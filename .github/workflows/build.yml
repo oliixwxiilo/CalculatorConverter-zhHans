@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Theos
-        uses: beerpiss/theos-action@v1
+        uses: beer-psi/theos-action@v1
         with:
           theos-src: https://github.com/theos/theos
           theos-sdks: https://github.com/theos/sdks
