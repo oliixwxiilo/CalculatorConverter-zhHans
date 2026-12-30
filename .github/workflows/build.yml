@@ -17,8 +17,9 @@ jobs:
 
       - name: Prepare Homebrew dependencies
         run: |
-          # The Intel runner image may contain an old OpenSSL 1.1 link that blocks ldid's OpenSSL 3 dependency.
+          # Remove the runner's stale OpenSSL 1.1 link and ensure OpenSSL 3 owns the shared command paths.
           brew unlink openssl@1.1 || true
+          brew link --overwrite openssl@3
 
       - name: Install Theos
         uses: beer-psi/theos-action@v1
