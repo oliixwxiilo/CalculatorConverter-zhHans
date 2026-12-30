@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - name: Checkout localization project
         uses: actions/checkout@v4
@@ -20,11 +20,8 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: "1"
           HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          # Install ldid's link-time dependencies explicitly, then prevent
-          # Homebrew from trying to relink the runner's conflicting OpenSSL 1.1.
-          brew install dpkg xz libplist openssl@3
-          brew unlink openssl@1.1 || true
-          brew install --ignore-dependencies ldid
+          # Use the supported Apple Silicon runner and install normal formula dependencies.
+          brew install dpkg xz libplist ldid
 
           git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
           git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
@@ -36,6 +33,7 @@ jobs:
           command -v dpkg-deb
           command -v ldid
           command -v xz
+
       - name: Fetch upstream source
         run: |
           git clone --depth 1 https://github.com/donato-fiore/CalculatorConverter.git upstream
