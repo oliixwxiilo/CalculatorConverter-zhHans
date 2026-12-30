@@ -15,21 +15,29 @@ jobs:
       - name: Checkout localization project
         uses: actions/checkout@v4
 
-      - name: Prepare Homebrew dependencies
+      - name: Install build dependencies and Theos
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: "1"
+          HOMEBREW_NO_INSTALL_CLEANUP: "1"
         run: |
-          # Remove the runner's stale OpenSSL 1.1 link and ensure OpenSSL 3 owns the shared command paths.
+          # Install only the packaging tools; avoid the third-party Theos action's
+          # broad dependency upgrade, which was relinking the runner's OpenSSL 1.1.
           brew unlink openssl@1.1 || true
-          # Theos' dependency installer may relink OpenSSL; remove the stale runner symlink directly.
-          if [ -L /usr/local/bin/openssl ] && readlink /usr/local/bin/openssl | grep -q 'openssl@1.1'; then
-            rm -f /usr/local/bin/openssl
-          fi
+          brew install dpkg xz
+          brew install --ignore-dependencies ldid
           brew unlink openssl@1.1 || true
 
-      - name: Install Theos
-        uses: beer-psi/theos-action@v1
-        with:
-          theos-src: https://github.com/theos/theos
-          theos-sdks: https://github.com/theos/sdks
+          git clone --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          git clone --depth 1 https://github.com/theos/sdks.git "$HOME/theos/sdks"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+          echo "$HOME/theos/bin" >> "$GITHUB_PATH"
+          echo "$HOME/theos/makefiles" >> "$GITHUB_PATH"
+
+          test -x "$HOME/theos/bin/nic.pl"
+          command -v dpkg-deb
+          command -v ldid
+          command -v xz
+          "$HOME/theos/bin/bootstrap.sh" || true
 
       - name: Fetch upstream source
         run: |
