@@ -80,6 +80,10 @@ def main():
     replace("CalculateUnits/CalculateUnit.m", [
         ("NSLocale *locale = [NSLocale currentLocale];", 'NSLocale *locale = [NSLocale localeWithLocaleIdentifier:@"zh_CN"];')
     ])
+    replace("CCConversionDisplayView.mm", [
+        ('CCUnitConversionDirection direction = [self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"];',
+         'CCUnitConversionDirection direction = [self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"] ? CCUnitConversionDirectionInputToResult : CCUnitConversionDirectionResultToInput;')
+    ])
     replace("CCUnitSelectionViewController.m", [
         ('initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(_close)', 'initWithTitle:@"完成" style:UIBarButtonItemStyleDone target:self action:@selector(_close)'),
         ('@"Search all units"', '@"搜索所有单位"')
