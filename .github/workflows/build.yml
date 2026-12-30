@@ -1,0 +1,66 @@
+name: Build CalculatorConverter 简体中文版
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout localization project
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        uses: beerpiss/theos-action@v1
+        with:
+          theos-src: https://github.com/theos/theos
+          theos-sdks: https://github.com/theos/sdks
+
+      - name: Fetch upstream source
+        run: |
+          git clone --depth 1 https://github.com/donato-fiore/CalculatorConverter.git upstream
+
+      - name: Apply Simplified Chinese localization
+        run: python3 ci/localize.py
+
+      - name: Verify Apple Swift toolchain
+        run: |
+          xcode-select -p
+          swift --version
+          swift package --version
+
+      - name: Build rootful package
+        working-directory: upstream
+        run: |
+          make clean
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=
+          mkdir -p ../dist
+          cp packages/*.deb ../dist/ || true
+          test -n "$(find ../dist -maxdepth 1 -name '*.deb' -print -quit)"
+
+      - name: Build rootless package
+        working-directory: upstream
+        run: |
+          make clean
+          make clean-packages || true
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
+          mkdir -p ../dist
+          find packages -maxdepth 1 -name '*.deb' -exec cp {} ../dist/ \;
+
+      - name: List generated packages
+        run: |
+          ls -lh dist
+          test "$(find dist -maxdepth 1 -name '*.deb' | wc -l | tr -d ' ')" -ge 2
+
+      - name: Upload DEB artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: CalculatorConverter-zhHans-DEB
+          path: dist/*.deb
+          if-no-files-found: error
+          retention-days: 30
