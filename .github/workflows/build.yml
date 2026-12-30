@@ -10,10 +10,15 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     steps:
       - name: Checkout localization project
         uses: actions/checkout@v4
+
+      - name: Prepare Homebrew dependencies
+        run: |
+          # The Intel runner image may contain an old OpenSSL 1.1 link that blocks ldid's OpenSSL 3 dependency.
+          brew unlink openssl@1.1 || true
 
       - name: Install Theos
         uses: beer-psi/theos-action@v1
