@@ -80,6 +80,11 @@ def main():
     replace("CalculateUnits/CalculateUnit.m", [
         ("NSLocale *locale = [NSLocale currentLocale];", 'NSLocale *locale = [NSLocale localeWithLocaleIdentifier:@"zh_CN"];')
     ])
+    # Fix upstream BOOL-to-enum assignment: use an explicit enum cast in Objective-C++.
+    replace("CCConversionDisplayView.mm", [
+        ('CCUnitConversionDirection direction = [self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"];',
+         'CCUnitConversionDirection direction = static_cast<CCUnitConversionDirection>([self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"] ? 1 : 0);')
+    ])
     replace("CCConversionDisplayView.mm", [
         ('CCUnitConversionDirection direction = [self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"];',
          'CCUnitConversionDirection direction = [self.activeUnitDisplayView.accessibilityIdentifier isEqualToString:@"inputUnitDisplayView"] ? CCUnitConversionDirectionInputToResult : CCUnitConversionDirectionResultToInput;')
