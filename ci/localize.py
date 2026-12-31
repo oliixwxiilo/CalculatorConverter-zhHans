@@ -28,6 +28,19 @@ UNIT = {
     "radian":"弧度","degree":"度","arcsecond":"角秒","arcminute":"角分","milliradian":"毫弧度","microradian":"微弧度",
     "liter per 100 kilometers":"升/百千米","gallon per 100 miles":"加仑/百英里","mile per gallon":"英里/加仑",
     "British thermal unit":"英热单位","erg":"尔格","dyne":"达因","newton meter":"牛顿米","parsec":"秒差距",
+    "microarcsecond":"微角秒","Microarcsecond":"微角秒","milliarcsecond":"毫角秒","Milliarcsecond":"毫角秒",
+    "poundal":"磅达因","Poundal":"磅达因","kilometer per liter":"千米/升","Kilometer per Liter":"千米/升",
+    "fluid dram":"液量打兰","Fluid Dram":"液量打兰","BTU per minute":"英热单位/分钟","BTU per Minute":"英热单位/分钟",
+    "horsepower":"马力","Horsepower":"马力","pascal":"帕斯卡","Pascal":"帕斯卡",
+    "pound per square inch":"磅/平方英寸","Pound per Square Inch":"磅/平方英寸",
+    "foot pound":"英尺磅","Foot Pound":"英尺磅","dram":"打兰","Dram":"打兰",
+    "long ton":"长吨","Long Ton":"长吨","metric ton":"公吨","Metric Ton":"公吨",
+    "short ton":"短吨","Short Ton":"短吨","astronomical unit":"天文单位","Astronomical Unit":"天文单位",
+    "decimeter":"分米","Decimeter":"分米","decare":"达卡尔","Decare":"达卡尔",
+    "stremma":"斯特雷马","Stremma":"斯特雷马",
+    "kibibyte":"千比字节","Kibibyte":"千比字节","mebibyte":"兆比字节","Mebibyte":"兆比字节",
+    "gibibyte":"吉比字节","Gibibyte":"吉比字节","tebibyte":"太比字节","Tebibyte":"太比字节",
+    "pebibyte":"拍比字节","Pebibyte":"拍比字节",
 }
 SHORT = {
     "meter":"米","kilometer":"千米","centimeter":"厘米","millimeter":"毫米","micrometer":"微米","nanometer":"纳米",
@@ -39,6 +52,16 @@ SHORT = {
     "second":"秒","millisecond":"毫秒","microsecond":"微秒","nanosecond":"纳秒","minute":"分","hour":"小时","day":"天","week":"周","year":"年",
     "celsius":"°C","fahrenheit":"°F","kelvin":"K","byte":"字节","bit":"比特","watt":"瓦","kilowatt":"千瓦","joule":"焦耳",
     "pascal":"帕","bar":"巴","atmosphere":"大气压","degree":"°","radian":"弧度",
+    "microarcsecond":"微角秒","Microarcsecond":"微角秒","milliarcsecond":"毫角秒","Milliarcsecond":"毫角秒",
+    "microradian":"微弧度","milliradian":"毫弧度","urad":"微弧度","mrad":"毫弧度",
+    "poundal":"pdl","Poundal":"pdl","kilometer per liter":"km/L","Kilometer per Liter":"km/L",
+    "fluid dram":"fl dr","Fluid Dram":"fl dr","BTU per minute":"BTU/min","BTU per Minute":"BTU/min",
+    "horsepower":"HP","Horsepower":"HP","pascal":"Pa","Pascal":"Pa",
+    "pound per square inch":"PSI","Pound per Square Inch":"PSI",
+    "foot pound":"ft·lb","Foot Pound":"ft·lb","dram":"dram","Dram":"dram",
+    "long ton":"长吨","Long Ton":"长吨","short ton":"短吨","Short Ton":"短吨",
+    "astronomical unit":"AU","Astronomical Unit":"AU","decimeter":"dm","Decimeter":"dm",
+    "decare":"daa","Decare":"daa","stremma":"str","Stremma":"str",
 }
 CATEGORIES = {
     "Area":"面积","Data":"数据","Energy":"能量","Length":"长度","Power":"功率","Pressure":"压力",
@@ -75,7 +98,7 @@ def main():
         plistlib.dump(data, f, fmt=plistlib.FMT_BINARY, sort_keys=False)
 
     replace("CalculateUnits/CalculateUnitCategory.m", [
-        ("_name = name;", "_name = (@{ @\"Area\": @\"面积\", @\"Data\": @\"数据\", @\"Energy\": @\"能量\", @\"Length\": @\"长度\", @\"Power\": @\"功率\", @\"Pressure\": @\"压力\", @\"Speed\": @\"速度\", @\"Temperature\": @\"温度\", @\"Time\": @\"时间\", @\"Volume\": @\"体积\", @\"Weight\": @\"重量\", @\"Currency\": @\"货币\" }[name] ?: name);")
+        ("_name = name;", "_name = (@{ @\"Area\": @\"面积\", @\"Data\": @\"数据\", @\"Energy\": @\"能量\", @\"Length\": @\"长度\", @\"Power\": @\"功率\", @\"Pressure\": @\"压力\", @\"Speed\": @\"速度\", @\"Temperature\": @\"温度\", @\"Time\": @\"时间\", @\"Volume\": @\"体积\", @\"Weight\": @\"重量\", @\"Currency\": @\"货币\", @\"Angle\": @\"角度\", @\"Force\": @\"力\", @\"Fuel\": @\"燃油经济性\" }[name] ?: name);")
     ])
     replace("CalculateUnits/CalculateUnit.m", [
         ("NSLocale *locale = [NSLocale currentLocale];", 'NSLocale *locale = [NSLocale localeWithLocaleIdentifier:@"zh_CN"];')
