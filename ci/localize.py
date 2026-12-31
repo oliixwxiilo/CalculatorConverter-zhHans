@@ -38,6 +38,7 @@ UNIT = {
     "short ton":"短吨","Short Ton":"短吨","astronomical unit":"天文单位","Astronomical Unit":"天文单位",
     "decimeter":"分米","Decimeter":"分米","decare":"达卡尔","Decare":"达卡尔",
     "stremma":"斯特雷马","Stremma":"斯特雷马",
+    "Torr":"托","PSI":"磅/平方英寸","HP":"马力","metric tonne":"公吨","british thermal unit":"英热单位",
     "kibibyte":"千比字节","Kibibyte":"千比字节","mebibyte":"兆比字节","Mebibyte":"兆比字节",
     "gibibyte":"吉比字节","Gibibyte":"吉比字节","tebibyte":"太比字节","Tebibyte":"太比字节",
     "pebibyte":"拍比字节","Pebibyte":"拍比字节",
@@ -67,6 +68,7 @@ SHORT = {
     "long ton":"长吨","Long Ton":"长吨","short ton":"短吨","Short Ton":"短吨",
     "astronomical unit":"AU","Astronomical Unit":"AU","decimeter":"dm","Decimeter":"dm",
     "decare":"daa","Decare":"daa","stremma":"str","Stremma":"str",
+    "Torr":"托","PSI":"磅/平方英寸","HP":"马力","metric tonne":"公吨","british thermal unit":"英热单位",
 }
 CATEGORIES = {
     "Area":"面积","Data":"数据","Energy":"能量","Length":"长度","Power":"功率","Pressure":"压力",
@@ -87,6 +89,7 @@ def main():
     strings = SRC / "layout/Library/Tweak Support/CalculateUnits.bundle/LocalizableUnits.strings"
     with strings.open("rb") as f:
         data = plistlib.load(f)
+    untranslated_titles = []
     for key in list(data):
         suffix = None
         if key.endswith(" (Title)"):
@@ -99,6 +102,11 @@ def main():
             translated = (UNIT if suffix == "title" else SHORT).get(unit)
             if translated:
                 data[key] = translated
+            elif suffix == "title" and any(ch.isalpha() and ch.isascii() for ch in str(data[key])):
+                untranslated_titles.append((key, data[key]))
+    if untranslated_titles:
+        details = ", ".join(f"{key}={value}" for key, value in untranslated_titles)
+        raise RuntimeError("Untranslated unit titles remain; refusing to build: " + details)
     with strings.open("wb") as f:
         plistlib.dump(data, f, fmt=plistlib.FMT_BINARY, sort_keys=False)
 
