@@ -57,8 +57,13 @@ jobs:
           make clean
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=
           mkdir -p ../dist
-          cp packages/*.deb ../dist/ || true
-          test -n "$(find ../dist -maxdepth 1 -name '*.deb' -print -quit)"
+          found=0
+          for deb in packages/*.deb; do
+            [ -f "$deb" ] || continue
+            cp "$deb" "../dist/rootful-$(basename "$deb")"
+            found=1
+          done
+          test "$found" -eq 1
 
       - name: Build rootless package
         working-directory: upstream
@@ -67,7 +72,13 @@ jobs:
           make clean-packages || true
           make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mkdir -p ../dist
-          find packages -maxdepth 1 -name '*.deb' -exec cp {} ../dist/ \;
+          found=0
+          for deb in packages/*.deb; do
+            [ -f "$deb" ] || continue
+            cp "$deb" "../dist/rootless-$(basename "$deb")"
+            found=1
+          done
+          test "$found" -eq 1
 
       - name: List generated packages
         run: |
